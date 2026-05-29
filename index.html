@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Rangmanch Store — A university art & craft marketplace where students buy and sell handmade paintings, pottery, sketches, jewelry, and creative artworks. Where Creativity Becomes Culture." />
+  <meta name="keywords" content="university art marketplace, handmade crafts, student artists, paintings, pottery, sketches, custom art, rangmanch" />
+  <title>Rangmanch Store — Where Creativity Becomes Culture</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- GSAP CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!--                  LOADER                         -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div id="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <svg class="brush-svg" viewBox="0 0 200 60" xmlns="http://www.w3.org/2000/svg">
+        <path class="brush-path" d="M10,30 Q50,5 100,30 Q150,55 190,30" stroke="#C85C40" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </svg>
+      <p class="loader-text">Rangmanch Store</p>
+      <span class="loader-sub">Loading your art studio...</span>
+    </div>
+  </div>
+
+
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!--                  NAVBAR                         -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <header id="navbar" role="banner">
+    <nav class="nav-container" role="navigation" aria-label="Main navigation">
+      <a href="#hero" class="nav-logo" aria-label="Rangmanch Store home">
+        <span class="logo-icon">🎨</span>
+        <span class="logo-text">Rangmanch<em>Store</em></span>
+      </a>
+
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="#categories" class="nav-link">Categories</a></li>
+        <li><a href="#marketplace" class="nav-link">Marketplace</a></li>
+        <li><a href="#artists" class="nav-link">Artists</a></li>
+        <li><a href="#events" class="nav-link">Events</a></li>
+        <li><a href="#gallery" class="nav-link">Gallery</a></li>
+        <li><a href="#exhibition" class="nav-link">Exhibition</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <!-- Search Bar -->
+        <div class="search-wrap" id="search-wrap">
+          <button class="search-toggle-btn" id="search-toggle" aria-label="Toggle search" aria-expanded="false">
+            <i class="fas fa-search"></i>
+          </button>
+          <div class="search-dropdown" id="search-dropdown" role="search" aria-hidden="true">
+            <input type="text" id="search-input" placeholder="Search art, artists, crafts..." aria-label="Search" />
+            <div class="search-results" id="search-results" role="listbox" aria-label="Search results"></div>
+          </div>
+        </div>
+
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+          <i class="fas fa-moon" id="theme-icon"></i>
+        </button>
+        <button class="cart-btn" id="cart-btn" aria-label="Shopping cart" aria-haspopup="dialog">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="cart-badge" id="cart-count" aria-live="polite">0</span>
+        </button>
+        <a href="#custom-orders" class="btn btn-primary nav-cta">Sell Artwork</a>
+        <button class="hamburger" id="hamburger" aria-label="Toggle mobile menu" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Cart Sidebar -->
+  <aside id="cart-sidebar" class="cart-sidebar" role="dialog" aria-modal="true" aria-label="Shopping cart" aria-hidden="true">
+    <div class="cart-header">
+      <h2>Your Cart <i class="fas fa-shopping-bag"></i></h2>
+      <button id="cart-close" aria-label="Close cart"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <div class="cart-empty">
+        <span>🎨</span>
+        <p>Your canvas is empty</p>
+        <small>Add some artworks to get started!</small>
+      </div>
+    </div>
+    <div class="cart-footer" id="cart-footer" style="display:none">
+      <div class="cart-total">Total: <strong id="cart-total">₹0</strong></div>
+      <button class="btn btn-primary" style="width:100%">Checkout</button>
+    </div>
+  </aside>
+  <div class="overlay" id="overlay" aria-hidden="true"></div>
+
+  <main id="main-content">
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--                  HERO                           -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <section id="hero" class="hero-section" aria-label="Hero - Rangmanch Store">
+      <canvas id="hero-canvas" aria-hidden="true"></canvas>
+
+      <!-- Floating blobs -->
+      <div class="blob blob-1" aria-hidden="true"></div>
+      <div class="blob blob-2" aria-hidden="true"></div>
+      <div class="blob blob-3" aria-hidden="true"></div>
+
+      <!-- Floating art elements -->
+      <div class="floating-elements" aria-hidden="true">
+        <div class="float-item float-brush" data-speed="2">🖌️</div>
+        <div class="float-item float-palette" data-speed="3">🎨</div>
+        <div class="float-item float-pottery" data-speed="1.5">🏺</div>
+        <div class="float-item float-pencil" data-speed="2.5">✏️</div>
+        <div class="float-item float-scissors" data-speed="1.8">✂️</div>
+        <div class="float-item float-gem" data-speed="2.2">💎</div>
+        <div class="float-item float-ribbon" data-speed="1.6">🎀</div>
+        <div class="float-item float-sparkle" data-speed="3.2">✨</div>
+      </div>
+
+      <!-- Sketch decorations -->
+      <svg class="hero-doodle hero-doodle-1" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="55" stroke="#C85C40" stroke-width="1.5" fill="none" stroke-dasharray="8 4" opacity="0.4"/>
+        <circle cx="60" cy="60" r="40" stroke="#D46A43" stroke-width="1" fill="none" opacity="0.3"/>
+      </svg>
+      <svg class="hero-doodle hero-doodle-2" viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M10,50 Q30,10 50,50 Q70,90 90,50" stroke="#A0785A" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.5"/>
+        <path d="M10,60 Q30,20 50,60 Q70,100 90,60" stroke="#C85C40" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.35"/>
+      </svg>
+
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          University Art Marketplace · Est. 2024
+        </div>
+        <h1 class="hero-title">
+          <span class="title-line title-line-1">Rang</span><span class="title-line title-accent">manch</span>
+          <span class="title-line title-line-2">Store</span>
+        </h1>
+        <p class="hero-tagline">Where <em>Creativity</em> Becomes Culture.</p>
+        <p class="hero-sub">Discover handcrafted paintings, pottery, sketches & custom artworks created by talented university students.</p>
+
+        <div class="hero-cta-group">
+          <a href="#marketplace" class="btn btn-primary btn-large">
+            <i class="fas fa-store"></i> Explore Marketplace
+          </a>
+          <a href="#custom-orders" class="btn btn-outline btn-large">
+            <i class="fas fa-paint-brush"></i> Sell Your Artwork
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <strong id="stat-artists">500+</strong>
+            <span>Student Artists</span>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat-item">
+            <strong id="stat-artworks">2.4K+</strong>
+            <span>Artworks Listed</span>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat-item">
+            <strong id="stat-sold">800+</strong>
+            <span>Pieces Sold</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-art-preview" aria-label="Featured artworks preview">
+        <div class="art-stack">
+          <div class="art-card art-card-back" aria-hidden="true"></div>
+          <div class="art-card art-card-mid" aria-hidden="true"></div>
+          <div class="art-card art-card-front">
+            <div class="art-card-img" style="background: linear-gradient(135deg, #f4a56a 0%, #c85c40 50%, #8b4513 100%);">
+              <div class="art-card-overlay">
+                <span class="art-card-label">🏆 Top Pick</span>
+              </div>
+            </div>
+            <div class="art-card-info">
+              <p class="art-card-name">Terracotta Bloom</p>
+              <p class="art-card-price">₹1,200</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-indicator" aria-label="Scroll down">
+        <div class="scroll-line"></div>
+        <span>Scroll to explore</span>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--              FEATURED CATEGORIES                -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <section id="categories" class="categories-section" aria-label="Featured Art Categories">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-label">Browse By</span>
+          <h2 class="section-title">Featured <em>Categories</em></h2>
+          <p class="section-desc">Explore the spectrum of handcrafted creativity — from delicate watercolors to bold pottery</p>
+        </div>
+
+        <div class="categories-grid" id="categories-grid" role="list">
+          <!-- JS will populate or use static below -->
+          <div class="category-card" data-category="paintings" role="listitem" tabindex="0">
+            <div class="cat-icon-wrap">
+              <div class="cat-icon">🖼️</div>
+              <div class="cat-paint-splash" aria-hidden="true"></div>
+            </div>
+            <h3 class="cat-title">Paintings</h3>
+            <p class="cat-count">142 artworks</p>
+            <div class="cat-hover-line" aria-hidden="true"></div>
+          </div>
+
+          <div class="category-card" data-category="sketches" role="listitem" tabindex="0">
+            <div class="cat-icon-wrap">
+              <div class="cat-icon">✏️</div>
+              <div class="cat-paint-splash" aria-hidden="true"></div>
+            </div>
+            <h3 class="cat-title">Sketches</h3>
+            <p class="cat-count">98 artworks</p>
+            <div class="cat-hover-line" aria-hidden="true"></div>
+          </div>
+
+          <div class="category-card" data-category="pottery" role="listitem" tabindex="0">
+            <div class="cat-icon-wrap">
+              <div class="cat-icon">🏺</div>
+              <div class="cat-paint-splash" aria-hidden="true"></div>
+            </div>
+            <h3 class="cat-title">Pottery</h3>
+            <p class="cat-count">67 artworks</p>
+            <div class="cat-hover-line" aria-hidden="true"></div>
+          </div>
+
+          <div class="category-card" data-category="jewelry" role="listitem" tabindex="0">
+            <div class="cat-icon-wrap">
+              <div class="cat-icon">💎</div>
+              <div class="cat-paint-splash" aria-hidden="true"></div>
+            </div>
+            <h3 class="cat-title">Handmade Jewelry</h3>
+            <p class="cat-count">203 artworks</p>
+            <div class="cat-hover-line" aria-hidden="true"></div>
+          </div>
+
+          <div class="category-card" data-category="tote" role="listitem" tabindex="0">
+            <div class="cat-icon-wrap">
+              <div class="cat-icon">👜</div>
+              <div class="cat-paint-splash" aria-hidden="true"></div>
+            </div>
+            <h3 class="cat-title">Tote Bag Art</h3>
+            <p class="cat-count">55 artworks</p>
+            <div class="cat-hover-line" aria-hidden="true"></div>
+          </div>
+
+          <div class="category-card featured-cat" data-category="fabric" role="listitem" tabindex="0">
+            <div class="cat-icon-wrap">
+              <div class="cat-icon">🧵</div>
+              <div class="cat-paint-splash" aria-hidden="true"></div>
+            </div>
+            <h3 class="cat-title">Fabric Painting</h3>
+            <p class="cat-count">81 artworks</p>
+            <div class="cat-hover-line" aria-hidden="true"></div>
+          </div>
+
+          <div class="category-card" data-category="clay" role="listitem" tabindex="0">
+            <div class="cat-icon-wrap">
+              <div class="cat-icon">🌿</div>
+              <div class="cat-paint-splash" aria-hidden="true"></div>
+            </div>
+            <h3 class="cat-title">Clay Art</h3>
+            <p class="cat-count">44 artworks</p>
+            <div class="cat-hover-line" aria-hidden="true"></div>
+          </div>
+
+          <div class="category-card" data-category="diy" role="listitem" tabindex="0">
+            <div class="cat-icon-wrap">
+              <div class="cat-icon">🔨</div>
+              <div class="cat-paint-splash" aria-hidden="true"></div>
+            </div>
+            <h3 class="cat-title">DIY Crafts</h3>
+            <p class="cat-count">119 artworks</p>
+            <div class="cat-hover-line" aria-hidden="true"></div>
+          </div>
+
+          <div class="category-card" data-category="gifts" role="listitem" tabindex="0">
+            <div class="cat-icon-wrap">
+              <div class="cat-icon">🎁</div>
+              <div class="cat-paint-splash" aria-hidden="true"></div>
+            </div>
+            <h3 class="cat-title">Custom Gifts</h3>
+            <p class="cat-count">76 artworks</p>
+            <div class="cat-hover-line" aria-hidden="true"></div>
+          </div>
+
+          <div class="category-card" data-category="supplies" role="listitem" tabindex="0">
+            <div class="cat-icon-wrap">
+              <div class="cat-icon">🎨</div>
+              <div class="cat-paint-splash" aria-hidden="true"></div>
+            </div>
+            <h3 class="cat-title">Art Supplies</h3>
+            <p class="cat-count">312 items</p>
+            <div class="cat-hover-line" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--             TRENDING STUDENT ARTISTS            -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <section id="artists" class="artists-section" aria-label="Trending Student Artists">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-label">Creator Spotlight</span>
+          <h2 class="section-title">Trending <em>Artists</em></h2>
+          <p class="section-desc">Meet the brilliant minds turning their campus passion into a creative business</p>
+        </div>
+
+        <!-- Leaderboard Toggle -->
+        <div class="leaderboard-toggle" role="group" aria-label="View toggle">
+          <button class="toggle-btn active" id="btn-artists" aria-pressed="true">Artists</button>
+          <button class="toggle-btn" id="btn-leaderboard" aria-pressed="false">🏆 Leaderboard</button>
+        </div>
+
+        <!-- Artists Grid -->
+        <div class="artists-grid" id="artists-view">
+          <div class="artist-card glass-card" data-artist="priya">
+            <div class="artist-rank rank-gold" aria-label="Rank 1">1</div>
+            <div class="artist-badge limited-badge" aria-label="Limited Edition Creator">🏅 Elite</div>
+            <div class="artist-avatar" style="background: linear-gradient(135deg, #f4a56a, #c85c40);" aria-label="Artist Priya Sharma">
+              <span>PS</span>
+            </div>
+            <div class="artist-info">
+              <h3 class="artist-name">Priya Sharma</h3>
+              <p class="artist-dept">Fine Arts · Year III</p>
+              <div class="artist-stats">
+                <span><i class="fas fa-users" aria-hidden="true"></i> 1.2K followers</span>
+                <span><i class="fas fa-palette" aria-hidden="true"></i> 48 artworks sold</span>
+              </div>
+              <div class="artist-tags">
+                <span class="tag">Watercolor</span>
+                <span class="tag">Portrait</span>
+              </div>
+            </div>
+            <button class="btn btn-outline btn-sm follow-btn" aria-label="Follow Priya Sharma">Follow</button>
+          </div>
+
+          <div class="artist-card glass-card featured-artist" data-artist="arjun">
+            <div class="artist-rank rank-gold" aria-label="Top artist">⭐</div>
+            <div class="artist-badge limited-badge" aria-label="Limited Edition Creator">🔥 Hot</div>
+            <div class="artist-avatar" style="background: linear-gradient(135deg, #8b4513, #d46a43);" aria-label="Artist Arjun Mehta">
+              <span>AM</span>
+            </div>
+            <div class="artist-info">
+              <h3 class="artist-name">Arjun Mehta</h3>
+              <p class="artist-dept">Ceramics · Year IV</p>
+              <div class="artist-stats">
+                <span><i class="fas fa-users" aria-hidden="true"></i> 2.8K followers</span>
+                <span><i class="fas fa-palette" aria-hidden="true"></i> 94 artworks sold</span>
+              </div>
+              <div class="artist-tags">
+                <span class="tag">Pottery</span>
+                <span class="tag">Clay Art</span>
+                <span class="tag">Sculpture</span>
+              </div>
+            </div>
+            <button class="btn btn-primary btn-sm follow-btn" aria-label="Follow Arjun Mehta">Following</button>
+          </div>
+
+          <div class="artist-card glass-card" data-artist="kavya">
+            <div class="artist-rank rank-silver" aria-label="Rank 2">2</div>
+            <div class="artist-badge" aria-label="Rising Artist">🌱 Rising</div>
+            <div class="artist-avatar" style="background: linear-gradient(135deg, #e8c4a0, #a0785a);" aria-label="Artist Kavya Nair">
+              <span>KN</span>
+            </div>
+            <div class="artist-info">
+              <h3 class="artist-name">Kavya Nair</h3>
+              <p class="artist-dept">Applied Arts · Year II</p>
+              <div class="artist-stats">
+                <span><i class="fas fa-users" aria-hidden="true"></i> 876 followers</span>
+                <span><i class="fas fa-palette" aria-hidden="true"></i> 31 artworks sold</span>
+              </div>
+              <div class="artist-tags">
+                <span class="tag">Jewelry</span>
+                <span class="tag">DIY</span>
+              </div>
+            </div>
+            <button class="btn btn-outline btn-sm follow-btn" aria-label="Follow Kavya Nair">Follow</button>
+          </div>
+
+          <div class="artist-card glass-card" data-artist="rohan">
+            <div class="artist-rank rank-bronze" aria-label="Rank 3">3</div>
+            <div class="artist-badge" aria-label="New Artist">✨ New</div>
+            <div class="artist-avatar" style="background: linear-gradient(135deg, #5c4033, #8b7355);" aria-label="Artist Rohan Das">
+              <span>RD</span>
+            </div>
+            <div class="artist-info">
+              <h3 class="artist-name">Rohan Das</h3>
+              <p class="artist-dept">Illustration · Year I</p>
+              <div class="artist-stats">
+                <span><i class="fas fa-users" aria-hidden="true"></i> 543 followers</span>
+                <span><i class="fas fa-palette" aria-hidden="true"></i> 17 artworks sold</span>
+              </div>
+              <div class="artist-tags">
+                <span class="tag">Sketch</span>
+                <span class="tag">Manga</span>
+              </div>
+            </div>
+            <button class="btn btn-outline btn-sm follow-btn" aria-label="Follow Rohan Das">Follow</button>
+          </div>
+        </div>
+
+        <!-- Leaderboard -->
+        <div class="leaderboard-view" id="leaderboard-view" style="display:none;" aria-label="Artist Leaderboard">
+          <div class="leaderboard-table" role="table" aria-label="Artist leaderboard rankings">
+            <div class="lb-header" role="row">
+              <span role="columnheader">Rank</span>
+              <span role="columnheader">Artist</span>
+              <span role="columnheader">Dept</span>
+              <span role="columnheader">Sales</span>
+              <span role="columnheader">Rating</span>
+            </div>
+            <div class="lb-row lb-row-1" role="row">
+              <span class="lb-rank" role="cell">🥇 1</span>
+              <span class="lb-name" role="cell">Arjun Mehta</span>
+              <span role="cell">Ceramics</span>
+              <span class="lb-sales" role="cell">94 sold</span>
+              <span class="lb-rating" role="cell">⭐ 4.9</span>
+            </div>
+            <div class="lb-row" role="row">
+              <span class="lb-rank" role="cell">🥈 2</span>
+              <span class="lb-name" role="cell">Priya Sharma</span>
+              <span role="cell">Fine Arts</span>
+              <span class="lb-sales" role="cell">48 sold</span>
+              <span class="lb-rating" role="cell">⭐ 4.8</span>
+            </div>
+            <div class="lb-row" role="row">
+              <span class="lb-rank" role="cell">🥉 3</span>
+              <span class="lb-name" role="cell">Kavya Nair</span>
+              <span role="cell">Applied Arts</span>
+              <span class="lb-sales" role="cell">31 sold</span>
+              <span class="lb-rating" role="cell">⭐ 4.7</span>
+            </div>
+            <div class="lb-row" role="row">
+              <span class="lb-rank" role="cell">4</span>
+              <span class="lb-name" role="cell">Rohan Das</span>
+              <span role="cell">Illustration</span>
+              <span class="lb-sales" role="cell">17 sold</span>
+              <span class="lb-rating" role="cell">⭐ 4.6</span>
+            </div>
+            <div class="lb-row" role="row">
+              <span class="lb-rank" role="cell">5</span>
+              <span class="lb-name" role="cell">Sneha Gupta</span>
+              <span role="cell">Textile Arts</span>
+              <span class="lb-sales" role="cell">12 sold</span>
+              <span class="lb-rating" role="cell">⭐ 4.5</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--               MARKETPLACE                       -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <section id="marketplace" class="marketplace-section" aria-label="Art Marketplace">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-label">Shop Art</span>
+          <h2 class="section-title">The <em>Marketplace</em></h2>
+          <p class="section-desc">Handcrafted originals waiting to find their forever home</p>
+        </div>
+
+        <!-- Filter bar -->
+        <div class="filter-bar" role="group" aria-label="Product filters">
+          <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-btn" data-filter="paintings" aria-pressed="false">Paintings</button>
+          <button class="filter-btn" data-filter="pottery" aria-pressed="false">Pottery</button>
+          <button class="filter-btn" data-filter="sketches" aria-pressed="false">Sketches</button>
+          <button class="filter-btn" data-filter="jewelry" aria-pressed="false">Jewelry</button>
+          <button class="filter-btn" data-filter="crafts" aria-pressed="false">Crafts</button>
+          <button class="filter-btn" data-filter="limited" aria-pressed="false">🏅 Limited</button>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="products-grid" id="products-grid" role="list" aria-label="Products">
+          <!-- Product 1 -->
+          <article class="product-card" data-filter="paintings" data-price="1200" role="listitem">
+            <div class="product-img-wrap">
+              <div class="product-img" style="background: linear-gradient(135deg, #f4a56a 0%, #c85c40 60%, #8b4513 100%);" role="img" aria-label="Terracotta Sunrise painting"></div>
+              <div class="product-overlay">
+                <button class="quick-view-btn" data-product="1" aria-label="Quick view Terracotta Sunrise">
+                  <i class="fas fa-eye" aria-hidden="true"></i> Quick View
+                </button>
+              </div>
+              <button class="wishlist-btn" aria-label="Add Terracotta Sunrise to wishlist" aria-pressed="false">
+                <i class="fas fa-heart" aria-hidden="true"></i>
+              </button>
+              <div class="product-badge limited-badge">Limited</div>
+            </div>
+            <div class="product-info">
+              <div class="product-meta">
+                <span class="product-category">Painting</span>
+                <div class="product-rating" aria-label="Rating 4.9">
+                  <i class="fas fa-star" aria-hidden="true"></i> 4.9
+                </div>
+              </div>
+              <h3 class="product-name">Terracotta Sunrise</h3>
+              <p class="product-artist">by Priya Sharma</p>
+              <div class="product-footer">
+                <span class="product-price">₹1,200</span>
+                <button class="add-cart-btn" data-name="Terracotta Sunrise" data-price="1200" aria-label="Add Terracotta Sunrise to cart">
+                  <i class="fas fa-plus" aria-hidden="true"></i> Add
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 2 -->
+          <article class="product-card" data-filter="pottery" data-price="850" role="listitem">
+            <div class="product-img-wrap">
+              <div class="product-img" style="background: linear-gradient(135deg, #a0785a 0%, #5c4033 60%, #3d2b1f 100%);" role="img" aria-label="Clay Moon Vase pottery"></div>
+              <div class="product-overlay">
+                <button class="quick-view-btn" data-product="2" aria-label="Quick view Clay Moon Vase">
+                  <i class="fas fa-eye" aria-hidden="true"></i> Quick View
+                </button>
+              </div>
+              <button class="wishlist-btn" aria-label="Add Clay Moon Vase to wishlist" aria-pressed="false">
+                <i class="fas fa-heart" aria-hidden="true"></i>
+              </button>
+            </div>
+            <div class="product-info">
+              <div class="product-meta">
+                <span class="product-category">Pottery</span>
+                <div class="product-rating" aria-label="Rating 4.8">
+                  <i class="fas fa-star" aria-hidden="true"></i> 4.8
+                </div>
+              </div>
+              <h3 class="product-name">Clay Moon Vase</h3>
+              <p class="product-artist">by Arjun Mehta</p>
+              <div class="product-footer">
+                <span class="product-price">₹850</span>
+                <button class="add-cart-btn" data-name="Clay Moon Vase" data-price="850" aria-label="Add Clay Moon Vase to cart">
+                  <i class="fas fa-plus" aria-hidden="true"></i> Add
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 3 -->
+          <article class="product-card" data-filter="sketches" data-price="450" role="listitem">
+            <div class="product-img-wrap">
+              <div class="product-img" style="background: linear-gradient(135deg, #f5f0e8 0%, #c8b89a 50%, #8b7355 100%);" role="img" aria-label="Charcoal Dreams sketch"></div>
+              <div class="product-overlay">
+                <button class="quick-view-btn" data-product="3" aria-label="Quick view Charcoal Dreams">
+                  <i class="fas fa-eye" aria-hidden="true"></i> Quick View
+                </button>
+              </div>
+              <button class="wishlist-btn" aria-label="Add Charcoal Dreams to wishlist" aria-pressed="false">
+                <i class="fas fa-heart" aria-hidden="true"></i>
+              </button>
+              <div class="product-badge" style="background:#2c2c2c;color:#fff;">New</div>
+            </div>
+            <div class="product-info">
+              <div class="product-meta">
+                <span class="product-category">Sketch</span>
+                <div class="product-rating" aria-label="Rating 4.7">
+                  <i class="fas fa-star" aria-hidden="true"></i> 4.7
+                </div>
+              </div>
+              <h3 class="product-name">Charcoal Dreams</h3>
+              <p class="product-artist">by Rohan Das</p>
+              <div class="product-footer">
+                <span class="product-price">₹450</span>
+                <button class="add-cart-btn" data-name="Charcoal Dreams" data-price="450" aria-label="Add Charcoal Dreams to cart">
+                  <i class="fas fa-plus" aria-hidden="true"></i> Add
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 4 -->
+          <article class="product-card" data-filter="jewelry" data-price="650" role="listitem">
+            <div class="product-img-wrap">
+              <div class="product-img" style="background: linear-gradient(135deg, #e8c4a0 0%, #d4af7a 50%, #a0785a 100%);" role="img" aria-label="Boho Terracotta Earrings jewelry"></div>
+              <div class="product-overlay">
+                <button class="quick-view-btn" data-product="4" aria-label="Quick view Boho Earrings">
+                  <i class="fas fa-eye" aria-hidden="true"></i> Quick View
+                </button>
+              </div>
+              <button class="wishlist-btn" aria-label="Add Boho Earrings to wishlist" aria-pressed="false">
+                <i class="fas fa-heart" aria-hidden="true"></i>
+              </button>
+            </div>
+            <div class="product-info">
+              <div class="product-meta">
+                <span class="product-category">Jewelry</span>
+                <div class="product-rating" aria-label="Rating 4.9">
+                  <i class="fas fa-star" aria-hidden="true"></i> 4.9
+                </div>
+              </div>
+              <h3 class="product-name">Boho Terracotta Earrings</h3>
+              <p class="product-artist">by Kavya Nair</p>
+              <div class="product-footer">
+                <span class="product-price">₹650</span>
+                <button class="add-cart-btn" data-name="Boho Terracotta Earrings" data-price="650" aria-label="Add Boho Earrings to cart">
+                  <i class="fas fa-plus" aria-hidden="true"></i> Add
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 5 -->
+          <article class="product-card" data-filter="crafts" data-price="380" role="listitem">
+            <div class="product-img-wrap">
+              <div class="product-img" style="background: linear-gradient(135deg, #d4af7a 0%, #c85c40 60%, #8b4513 100%);" role="img" aria-label="Macrame Wall Hanging craft"></div>
+              <div class="product-overlay">
+                <button class="quick-view-btn" data-product="5" aria-label="Quick view Macrame Wall Hanging">
+                  <i class="fas fa-eye" aria-hidden="true"></i> Quick View
+                </button>
+              </div>
+              <button class="wishlist-btn" aria-label="Add Macrame to wishlist" aria-pressed="false">
+                <i class="fas fa-heart" aria-hidden="true"></i>
+              </button>
+            </div>
+            <div class="product-info">
+              <div class="product-meta">
+                <span class="product-category">Craft</span>
+                <div class="product-rating" aria-label="Rating 4.6">
+                  <i class="fas fa-star" aria-hidden="true"></i> 4.6
+                </div>
+              </div>
+              <h3 class="product-name">Macrame Wall Hanging</h3>
+              <p class="product-artist">by Sneha Gupta</p>
+              <div class="product-footer">
+                <span class="product-price">₹380</span>
+                <button class="add-cart-btn" data-name="Macrame Wall Hanging" data-price="380" aria-label="Add Macrame to cart">
+                  <i class="fas fa-plus" aria-hidden="true"></i> Add
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 6 -->
+          <article class="product-card" data-filter="paintings limited" data-price="2200" role="listitem">
+            <div class="product-img-wrap">
+              <div class="product-img" style="background: linear-gradient(135deg, #3d2b1f 0%, #8b4513 40%, #d46a43 80%, #f4a56a 100%);" role="img" aria-label="Golden Hour limited painting"></div>
+              <div class="product-overlay">
+                <button class="quick-view-btn" data-product="6" aria-label="Quick view Golden Hour">
+                  <i class="fas fa-eye" aria-hidden="true"></i> Quick View
+                </button>
+              </div>
+              <button class="wishlist-btn" aria-label="Add Golden Hour to wishlist" aria-pressed="false">
+                <i class="fas fa-heart" aria-hidden="true"></i>
+              </button>
+              <div class="product-badge limited-badge">🏅 Limited</div>
+            </div>
+            <div class="product-info">
+              <div class="product-meta">
+                <span class="product-category">Painting</span>
+                <div class="product-rating" aria-label="Rating 5.0">
+                  <i class="fas fa-star" aria-hidden="true"></i> 5.0
+                </div>
+              </div>
+              <h3 class="product-name">Golden Hour</h3>
+              <p class="product-artist">by Priya Sharma</p>
+              <div class="product-footer">
+                <span class="product-price">₹2,200</span>
+                <button class="add-cart-btn" data-name="Golden Hour" data-price="2200" aria-label="Add Golden Hour to cart">
+                  <i class="fas fa-plus" aria-hidden="true"></i> Add
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- AI Recommendation Strip -->
+        <div class="ai-reco-section" aria-label="AI Art Recommendations">
+          <div class="ai-reco-header">
+            <span class="ai-tag">✨ AI Powered</span>
+            <h3>Find Your <em>Art Vibe</em></h3>
+            <p>Tell us your mood and we'll match you with the perfect artwork</p>
+          </div>
+          <div class="ai-quiz" id="ai-quiz">
+            <p class="quiz-question" id="quiz-question">What mood are you in today?</p>
+            <div class="quiz-options" id="quiz-options" role="group" aria-label="Mood options">
+              <button class="quiz-option" data-value="calm" aria-label="Calm mood">🌿 Calm</button>
+              <button class="quiz-option" data-value="energetic" aria-label="Energetic mood">⚡ Energetic</button>
+              <button class="quiz-option" data-value="romantic" aria-label="Romantic mood">🌸 Romantic</button>
+              <button class="quiz-option" data-value="bold" aria-label="Bold mood">🔥 Bold</button>
+              <button class="quiz-option" data-value="nostalgic" aria-label="Nostalgic mood">🍂 Nostalgic</button>
+            </div>
+            <div class="quiz-result" id="quiz-result" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--             WORKSHOPS & EVENTS                  -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <section id="events" class="events-section" aria-label="Workshops and Events">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-label">Campus Buzz</span>
+          <h2 class="section-title">Workshops & <em>Events</em></h2>
+          <p class="section-desc">Hands-on creativity sessions hosted by the university art club</p>
+        </div>
+
+        <div class="events-timeline" role="list" aria-label="Upcoming events timeline">
+          <div class="timeline-line" aria-hidden="true"></div>
+
+          <div class="event-item" role="listitem">
+            <div class="event-dot event-dot-terracotta" aria-hidden="true"></div>
+            <div class="event-card">
+              <div class="event-date">
+                <span class="event-day">15</span>
+                <span class="event-month">Jun</span>
+              </div>
+              <div class="event-details">
+                <span class="event-tag tag-pottery">Pottery</span>
+                <h3 class="event-name">Wheel Throwing Workshop</h3>
+                <p class="event-desc">Learn the ancient art of pottery on a spinning wheel with ceramic artist Arjun Mehta</p>
+                <div class="event-meta">
+                  <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Art Block B, Studio 3</span>
+                  <span><i class="fas fa-clock" aria-hidden="true"></i> 10 AM – 1 PM</span>
+                  <span><i class="fas fa-users" aria-hidden="true"></i> 20 seats left</span>
+                </div>
+                <button class="btn btn-outline btn-sm" aria-label="Register for Wheel Throwing Workshop">Register Now</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="event-item event-item-right" role="listitem">
+            <div class="event-dot event-dot-cream" aria-hidden="true"></div>
+            <div class="event-card">
+              <div class="event-date">
+                <span class="event-day">22</span>
+                <span class="event-month">Jun</span>
+              </div>
+              <div class="event-details">
+                <span class="event-tag tag-rangoli">Rangoli</span>
+                <h3 class="event-name">Rangoli Design Competition</h3>
+                <p class="event-desc">Express your cultural art through intricate Rangoli patterns — prizes for top 3 teams!</p>
+                <div class="event-meta">
+                  <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> University Courtyard</span>
+                  <span><i class="fas fa-clock" aria-hidden="true"></i> 9 AM – 12 PM</span>
+                  <span><i class="fas fa-trophy" aria-hidden="true"></i> ₹5,000 Prize</span>
+                </div>
+                <button class="btn btn-outline btn-sm" aria-label="Register for Rangoli Competition">Register Now</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="event-item" role="listitem">
+            <div class="event-dot event-dot-terracotta" aria-hidden="true"></div>
+            <div class="event-card">
+              <div class="event-date">
+                <span class="event-day">28</span>
+                <span class="event-month">Jun</span>
+              </div>
+              <div class="event-details">
+                <span class="event-tag tag-bead">Bead Bazaar</span>
+                <h3 class="event-name">Bead & Macrame Bazaar</h3>
+                <p class="event-desc">An open bazaar for handmade jewelry, beaded accessories, and macrame art pieces</p>
+                <div class="event-meta">
+                  <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Main Quad</span>
+                  <span><i class="fas fa-clock" aria-hidden="true"></i> 11 AM – 5 PM</span>
+                  <span><i class="fas fa-store" aria-hidden="true"></i> 40+ stalls</span>
+                </div>
+                <button class="btn btn-outline btn-sm" aria-label="Register for Bead Bazaar">Book Stall</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="event-item event-item-right" role="listitem">
+            <div class="event-dot event-dot-cream" aria-hidden="true"></div>
+            <div class="event-card">
+              <div class="event-date">
+                <span class="event-day">5</span>
+                <span class="event-month">Jul</span>
+              </div>
+              <div class="event-details">
+                <span class="event-tag tag-sketch">Live Sketch</span>
+                <h3 class="event-name">Live Campus Sketching</h3>
+                <p class="event-desc">Join artists sketching live around campus — from architecture to portraits under the trees</p>
+                <div class="event-meta">
+                  <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Campus Wide</span>
+                  <span><i class="fas fa-clock" aria-hidden="true"></i> Sunrise – Sunset</span>
+                  <span><i class="fas fa-users" aria-hidden="true"></i> Open to all</span>
+                </div>
+                <button class="btn btn-outline btn-sm" aria-label="Register for Live Sketching">Join Free</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="event-item" role="listitem">
+            <div class="event-dot event-dot-terracotta" aria-hidden="true"></div>
+            <div class="event-card">
+              <div class="event-date">
+                <span class="event-day">12</span>
+                <span class="event-month">Jul</span>
+              </div>
+              <div class="event-details">
+                <span class="event-tag tag-fabric">Fabric Art</span>
+                <h3 class="event-name">Fabric Painting Masterclass</h3>
+                <p class="event-desc">Block printing, batik, and tie-dye techniques on cotton fabric with professional guidance</p>
+                <div class="event-meta">
+                  <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Textile Lab</span>
+                  <span><i class="fas fa-clock" aria-hidden="true"></i> 2 PM – 6 PM</span>
+                  <span><i class="fas fa-users" aria-hidden="true"></i> 15 seats left</span>
+                </div>
+                <button class="btn btn-outline btn-sm" aria-label="Register for Fabric Painting Masterclass">Register Now</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="event-item event-item-right" role="listitem">
+            <div class="event-dot event-dot-cream" aria-hidden="true"></div>
+            <div class="event-card">
+              <div class="event-date">
+                <span class="event-day">20</span>
+                <span class="event-month">Jul</span>
+              </div>
+              <div class="event-details">
+                <span class="event-tag tag-paint">Painting</span>
+                <h3 class="event-name">Annual Painting Competition</h3>
+                <p class="event-desc">The biggest painting competition of the year — theme: "Roots & Wings". Open to all departments!</p>
+                <div class="event-meta">
+                  <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Exhibition Hall</span>
+                  <span><i class="fas fa-clock" aria-hidden="true"></i> 9 AM – 4 PM</span>
+                  <span><i class="fas fa-trophy" aria-hidden="true"></i> ₹15,000 Prize</span>
+                </div>
+                <button class="btn btn-primary btn-sm" aria-label="Register for Annual Painting Competition">Register Now!</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--               CUSTOM ORDERS                     -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <section id="custom-orders" class="custom-section" aria-label="Custom Orders">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-label">Made For You</span>
+          <h2 class="section-title">Custom <em>Orders</em></h2>
+          <p class="section-desc">Commission your dream artwork directly from a student artist</p>
+        </div>
+
+        <div class="custom-layout">
+          <div class="custom-form-wrap">
+            <form class="custom-form" id="custom-form" novalidate aria-label="Custom order form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="order-name">Your Name</label>
+                  <input type="text" id="order-name" placeholder="Enter your name" required aria-required="true" />
+                </div>
+                <div class="form-group">
+                  <label for="order-email">Email</label>
+                  <input type="email" id="order-email" placeholder="your@email.com" required aria-required="true" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="order-type">Artwork Type</label>
+                <select id="order-type" aria-label="Select artwork type">
+                  <option value="">Select type...</option>
+                  <option value="portrait">Portrait / Figure Study</option>
+                  <option value="landscape">Landscape Painting</option>
+                  <option value="sketch">Pencil / Charcoal Sketch</option>
+                  <option value="watercolor">Watercolor</option>
+                  <option value="pottery">Pottery / Clay Piece</option>
+                  <option value="jewelry">Handmade Jewelry</option>
+                  <option value="gift">Custom Gift Box</option>
+                  <option value="tote">Tote Bag Art</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="order-desc">Describe your vision</label>
+                <textarea id="order-desc" rows="4" placeholder="Tell the artist your ideas, colors, size, style preferences..." aria-label="Order description"></textarea>
+              </div>
+
+              <!-- Price estimator -->
+              <div class="price-estimator" id="price-estimator" aria-live="polite">
+                <div class="estimator-label">Estimated Price Range</div>
+                <div class="price-display">
+                  <span id="price-range">Select artwork type to see estimate</span>
+                </div>
+                <div class="estimator-bar">
+                  <div class="estimator-fill" id="estimator-fill" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <!-- File upload -->
+              <div class="form-group">
+                <label>Upload Reference Image (optional)</label>
+                <div class="upload-area" id="upload-area" tabindex="0" role="button" aria-label="Upload reference image">
+                  <i class="fas fa-cloud-upload-alt" aria-hidden="true"></i>
+                  <p>Drag & drop or <span>browse files</span></p>
+                  <small>PNG, JPG up to 10MB</small>
+                  <input type="file" id="file-upload" accept="image/*" aria-label="File upload" style="display:none" />
+                  <div class="upload-preview" id="upload-preview" aria-live="polite"></div>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-large" style="width:100%;" id="order-submit-btn">
+                <i class="fas fa-palette" aria-hidden="true"></i> Request Custom Order
+              </button>
+            </form>
+          </div>
+
+          <div class="custom-info-wrap">
+            <div class="custom-steps">
+              <h3>How it works</h3>
+              <div class="step-item">
+                <div class="step-num" aria-hidden="true">01</div>
+                <div class="step-content">
+                  <h4>Submit Your Request</h4>
+                  <p>Fill in your details, describe your vision, and optionally upload a reference image</p>
+                </div>
+              </div>
+              <div class="step-item">
+                <div class="step-num" aria-hidden="true">02</div>
+                <div class="step-content">
+                  <h4>Artist Match</h4>
+                  <p>We match you with the best student artist based on your style preference</p>
+                </div>
+              </div>
+              <div class="step-item">
+                <div class="step-num" aria-hidden="true">03</div>
+                <div class="step-content">
+                  <h4>Creation & Updates</h4>
+                  <p>Get progress updates as your artwork is being crafted with love</p>
+                </div>
+              </div>
+              <div class="step-item">
+                <div class="step-num" aria-hidden="true">04</div>
+                <div class="step-content">
+                  <h4>Delivery</h4>
+                  <p>Receive your unique, one-of-a-kind handmade piece on campus or by post</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="custom-guarantee">
+              <div class="guarantee-icon" aria-hidden="true">🎨</div>
+              <h4>Satisfaction Guaranteed</h4>
+              <p>If you're not thrilled with the result, we'll revise it until you are — completely free.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--             INTERACTIVE ART WALL                -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <section id="art-wall" class="art-wall-section" aria-label="Interactive Art Wall">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-label">Draw Live</span>
+          <h2 class="section-title">Interactive <em>Art Wall</em></h2>
+          <p class="section-desc">Leave your creative mark — draw on the community canvas!</p>
+        </div>
+
+        <div class="art-wall-container">
+          <div class="art-wall-toolbar" role="toolbar" aria-label="Drawing tools">
+            <div class="tool-group" role="group" aria-label="Color picker">
+              <button class="color-btn active" data-color="#C85C40" style="background:#C85C40;" aria-label="Terracotta color" aria-pressed="true"></button>
+              <button class="color-btn" data-color="#2C2C2C" style="background:#2C2C2C;" aria-label="Charcoal color" aria-pressed="false"></button>
+              <button class="color-btn" data-color="#D46A43" style="background:#D46A43;" aria-label="Clay orange color" aria-pressed="false"></button>
+              <button class="color-btn" data-color="#A0785A" style="background:#A0785A;" aria-label="Warm brown color" aria-pressed="false"></button>
+              <button class="color-btn" data-color="#8B4513" style="background:#8B4513;" aria-label="Dark brown color" aria-pressed="false"></button>
+              <button class="color-btn" data-color="#FAF6EE" style="background:#FAF6EE; border: 1px solid #ccc;" aria-label="Cream eraser color" aria-pressed="false"></button>
+            </div>
+            <div class="tool-group" role="group" aria-label="Brush size">
+              <label for="brush-size-input">Size:</label>
+              <input type="range" id="brush-size-input" min="2" max="30" value="6" aria-label="Brush size" />
+              <span id="brush-size-display" aria-live="polite">6px</span>
+            </div>
+            <button class="btn btn-outline btn-sm" id="clear-canvas-btn" aria-label="Clear the art wall canvas">
+              <i class="fas fa-trash" aria-hidden="true"></i> Clear
+            </button>
+            <button class="btn btn-outline btn-sm" id="save-canvas-btn" aria-label="Save canvas as image">
+              <i class="fas fa-download" aria-hidden="true"></i> Save
+            </button>
+          </div>
+          <canvas id="art-wall-canvas" tabindex="0" aria-label="Interactive drawing canvas — use mouse or touch to draw" role="img"></canvas>
+          <p class="art-wall-hint" aria-hidden="true">🖌️ Click & drag to paint your masterpiece</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--            VIRTUAL EXHIBITION                   -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <section id="exhibition" class="exhibition-section" aria-label="Virtual Exhibition">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-label">Virtual Gallery</span>
+          <h2 class="section-title">Virtual <em>Exhibition</em></h2>
+          <p class="section-desc">Step into the Rangmanch digital gallery — curated artworks in a museum-like experience</p>
+        </div>
+
+        <div class="exhibition-room" id="exhibition-room" role="region" aria-label="Virtual exhibition room">
+          <div class="gallery-wall" aria-label="Gallery wall">
+            <div class="wall-frame frame-1" data-artwork="1" tabindex="0" role="button" aria-label="View artwork: Terracotta Bloom">
+              <div class="frame-mat">
+                <div class="frame-art" style="background: linear-gradient(135deg, #f4a56a, #c85c40, #8b4513);"></div>
+              </div>
+              <div class="frame-spotlight" aria-hidden="true"></div>
+              <div class="frame-label">
+                <span class="frame-title">Terracotta Bloom</span>
+                <span class="frame-artist">— Priya Sharma</span>
+              </div>
+            </div>
+
+            <div class="wall-frame frame-2 featured-frame" data-artwork="2" tabindex="0" role="button" aria-label="View artwork: Earth & Sky">
+              <div class="frame-mat">
+                <div class="frame-art" style="background: linear-gradient(135deg, #3d2b1f, #8b4513, #d46a43, #f4d03f);"></div>
+              </div>
+              <div class="frame-spotlight" aria-hidden="true"></div>
+              <div class="frame-label">
+                <span class="frame-title">Earth & Sky</span>
+                <span class="frame-artist">— Arjun Mehta</span>
+              </div>
+            </div>
+
+            <div class="wall-frame frame-3" data-artwork="3" tabindex="0" role="button" aria-label="View artwork: Monsoon Memories">
+              <div class="frame-mat">
+                <div class="frame-art" style="background: linear-gradient(135deg, #5c8a6e, #a0785a, #c8b89a);"></div>
+              </div>
+              <div class="frame-spotlight" aria-hidden="true"></div>
+              <div class="frame-label">
+                <span class="frame-title">Monsoon Memories</span>
+                <span class="frame-artist">— Kavya Nair</span>
+              </div>
+            </div>
+
+            <div class="wall-frame frame-4" data-artwork="4" tabindex="0" role="button" aria-label="View artwork: Urban Textures">
+              <div class="frame-mat">
+                <div class="frame-art" style="background: linear-gradient(135deg, #2c2c2c, #5c4033, #a0785a);"></div>
+              </div>
+              <div class="frame-spotlight" aria-hidden="true"></div>
+              <div class="frame-label">
+                <span class="frame-title">Urban Textures</span>
+                <span class="frame-artist">— Rohan Das</span>
+              </div>
+            </div>
+
+            <div class="wall-frame frame-5" data-artwork="5" tabindex="0" role="button" aria-label="View artwork: Handwoven Dreams">
+              <div class="frame-mat">
+                <div class="frame-art" style="background: linear-gradient(135deg, #e8c4a0, #d4af7a, #c85c40);"></div>
+              </div>
+              <div class="frame-spotlight" aria-hidden="true"></div>
+              <div class="frame-label">
+                <span class="frame-title">Handwoven Dreams</span>
+                <span class="frame-artist">— Sneha Gupta</span>
+              </div>
+            </div>
+          </div>
+          <div class="gallery-floor" aria-hidden="true"></div>
+          <div class="spotlight-beam" id="spotlight-beam" aria-hidden="true"></div>
+        </div>
+
+        <div class="exhibition-info" id="exhibition-info" aria-live="polite">
+          <p class="exhibition-hint">🎨 Click on any artwork frame to illuminate it</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--              COMMUNITY GALLERY                  -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <section id="gallery" class="gallery-section" aria-label="Community Gallery">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-label">Community</span>
+          <h2 class="section-title">Community <em>Gallery</em></h2>
+          <p class="section-desc">A living archive of campus creativity — every brushstroke, every clay form</p>
+        </div>
+
+        <div class="masonry-grid" id="masonry-grid" role="list" aria-label="Community artwork gallery">
+          <div class="masonry-item tall" role="listitem">
+            <div class="masonry-img" style="background: linear-gradient(160deg, #f4a56a 0%, #c85c40 40%, #8b4513 100%);" role="img" aria-label="Sunset pottery workshop"></div>
+            <div class="masonry-overlay">
+              <p class="masonry-title">Sunset Pottery</p>
+              <span class="masonry-tag">🏺 Pottery Workshop</span>
+            </div>
+          </div>
+          <div class="masonry-item" role="listitem">
+            <div class="masonry-img" style="background: linear-gradient(135deg, #e8c4a0 0%, #d4af7a 100%);" role="img" aria-label="Rangoli competition artwork"></div>
+            <div class="masonry-overlay">
+              <p class="masonry-title">Rangoli Dreams</p>
+              <span class="masonry-tag">🎨 Rangoli Fest</span>
+            </div>
+          </div>
+          <div class="masonry-item" role="listitem">
+            <div class="masonry-img" style="background: linear-gradient(135deg, #5c4033 0%, #a0785a 100%);" role="img" aria-label="Campus mural artwork"></div>
+            <div class="masonry-overlay">
+              <p class="masonry-title">Campus Mural</p>
+              <span class="masonry-tag">🏛️ Campus Art</span>
+            </div>
+          </div>
+          <div class="masonry-item wide" role="listitem">
+            <div class="masonry-img" style="background: linear-gradient(135deg, #d46a43 0%, #f4d03f 50%, #c85c40 100%);" role="img" aria-label="Bead bazaar event"></div>
+            <div class="masonry-overlay">
+              <p class="masonry-title">Bead Bazaar 2024</p>
+              <span class="masonry-tag">💎 Event</span>
+            </div>
+          </div>
+          <div class="masonry-item tall" role="listitem">
+            <div class="masonry-img" style="background: linear-gradient(160deg, #2c2c2c 0%, #5c4033 50%, #c8b89a 100%);" role="img" aria-label="Charcoal portrait sketch"></div>
+            <div class="masonry-overlay">
+              <p class="masonry-title">Charcoal Portrait</p>
+              <span class="masonry-tag">✏️ Sketch</span>
+            </div>
+          </div>
+          <div class="masonry-item" role="listitem">
+            <div class="masonry-img" style="background: linear-gradient(135deg, #8b4513 0%, #d4af7a 100%);" role="img" aria-label="Handmade jewelry collection"></div>
+            <div class="masonry-overlay">
+              <p class="masonry-title">Jewelry Collection</p>
+              <span class="masonry-tag">💎 Jewelry</span>
+            </div>
+          </div>
+          <div class="masonry-item" role="listitem">
+            <div class="masonry-img" style="background: linear-gradient(135deg, #5c8a6e 0%, #a0785a 100%);" role="img" aria-label="Fabric painting workshop"></div>
+            <div class="masonry-overlay">
+              <p class="masonry-title">Fabric Dreams</p>
+              <span class="masonry-tag">🧵 Fabric Art</span>
+            </div>
+          </div>
+          <div class="masonry-item" role="listitem">
+            <div class="masonry-img" style="background: linear-gradient(135deg, #f4a56a 0%, #c85c40 100%);" role="img" aria-label="DIY craft project"></div>
+            <div class="masonry-overlay">
+              <p class="masonry-title">DIY Crafts Fair</p>
+              <span class="masonry-tag">🔨 DIY</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--               TESTIMONIALS                      -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <section id="testimonials" class="testimonials-section" aria-label="Student Testimonials">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-label">Voices</span>
+          <h2 class="section-title">What Students <em>Say</em></h2>
+        </div>
+
+        <div class="testimonials-track" id="testimonials-track">
+          <div class="testimonials-slider" id="testimonials-slider" role="list" aria-label="Student testimonials">
+            <div class="testimonial-card" role="listitem">
+              <div class="tape tape-top-left" aria-hidden="true"></div>
+              <div class="tape tape-top-right" aria-hidden="true"></div>
+              <div class="stars" aria-label="5 stars">⭐⭐⭐⭐⭐</div>
+              <blockquote class="testimonial-text">
+                "Rangmanch Store helped me sell my first painting within a week! It's like an art gallery built by students, for students."
+              </blockquote>
+              <div class="testimonial-author">
+                <div class="author-avatar" style="background: linear-gradient(135deg, #f4a56a, #c85c40);" aria-hidden="true">PS</div>
+                <div>
+                  <strong>Priya Sharma</strong>
+                  <p>Fine Arts, Year III</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="testimonial-card" role="listitem">
+              <div class="tape tape-top-left" aria-hidden="true"></div>
+              <div class="tape tape-top-right" aria-hidden="true"></div>
+              <div class="stars" aria-label="5 stars">⭐⭐⭐⭐⭐</div>
+              <blockquote class="testimonial-text">
+                "I commissioned a custom clay vase as a birthday gift. The artist was incredible and the piece was exactly what I imagined. 10/10!"
+              </blockquote>
+              <div class="testimonial-author">
+                <div class="author-avatar" style="background: linear-gradient(135deg, #8b4513, #d46a43);" aria-hidden="true">RK</div>
+                <div>
+                  <strong>Rahul Kumar</strong>
+                  <p>Engineering, Year II</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="testimonial-card" role="listitem">
+              <div class="tape tape-top-left" aria-hidden="true"></div>
+              <div class="tape tape-top-right" aria-hidden="true"></div>
+              <div class="stars" aria-label="5 stars">⭐⭐⭐⭐⭐</div>
+              <blockquote class="testimonial-text">
+                "The bead bazaar was my first time selling handmade jewelry. Made ₹8,000 in one day! Rangmanch is a game-changer for student entrepreneurs."
+              </blockquote>
+              <div class="testimonial-author">
+                <div class="author-avatar" style="background: linear-gradient(135deg, #e8c4a0, #a0785a);" aria-hidden="true">KN</div>
+                <div>
+                  <strong>Kavya Nair</strong>
+                  <p>Applied Arts, Year II</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="testimonial-card" role="listitem">
+              <div class="tape tape-top-left" aria-hidden="true"></div>
+              <div class="tape tape-top-right" aria-hidden="true"></div>
+              <div class="stars" aria-label="4 stars">⭐⭐⭐⭐</div>
+              <blockquote class="testimonial-text">
+                "As someone who loves art but can't paint, being able to buy directly from students is so meaningful. I feel connected to the campus culture!"
+              </blockquote>
+              <div class="testimonial-author">
+                <div class="author-avatar" style="background: linear-gradient(135deg, #5c4033, #8b7355);" aria-hidden="true">AM</div>
+                <div>
+                  <strong>Ananya Mishra</strong>
+                  <p>Commerce, Year I</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="testimonial-card" role="listitem">
+              <div class="tape tape-top-left" aria-hidden="true"></div>
+              <div class="tape tape-top-right" aria-hidden="true"></div>
+              <div class="stars" aria-label="5 stars">⭐⭐⭐⭐⭐</div>
+              <blockquote class="testimonial-text">
+                "The pottery workshop changed my life. I discovered a passion I didn't know I had. Thank you Rangmanch for bringing these experiences to our campus!"
+              </blockquote>
+              <div class="testimonial-author">
+                <div class="author-avatar" style="background: linear-gradient(135deg, #3d2b1f, #8b4513);" aria-hidden="true">VP</div>
+                <div>
+                  <strong>Vikram Patel</strong>
+                  <p>Architecture, Year III</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slider-controls" role="group" aria-label="Testimonial slider controls">
+          <button class="slider-btn" id="prev-testimonial" aria-label="Previous testimonial">
+            <i class="fas fa-chevron-left" aria-hidden="true"></i>
+          </button>
+          <div class="slider-dots" id="slider-dots" role="list" aria-label="Testimonial indicators"></div>
+          <button class="slider-btn" id="next-testimonial" aria-label="Next testimonial">
+            <i class="fas fa-chevron-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!--                   FOOTER                        -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-blob" aria-hidden="true"></div>
+    <div class="footer-container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#hero" class="footer-logo" aria-label="Rangmanch Store home">
+            <span>🎨</span> Rangmanch Store
+          </a>
+          <p class="footer-tagline">"Where Creativity Becomes Culture."</p>
+          <p class="footer-desc">A student-led art marketplace celebrating the creative spirit of university life — one brushstroke at a time.</p>
+          <div class="social-links" role="list" aria-label="Social media links">
+            <a href="#" class="social-link" role="listitem" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+            <a href="#" class="social-link" role="listitem" aria-label="Pinterest"><i class="fab fa-pinterest" aria-hidden="true"></i></a>
+            <a href="#" class="social-link" role="listitem" aria-label="Twitter"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+            <a href="#" class="social-link" role="listitem" aria-label="Behance"><i class="fab fa-behance" aria-hidden="true"></i></a>
+            <a href="#" class="social-link" role="listitem" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-links-group">
+          <h4>Explore</h4>
+          <ul role="list">
+            <li><a href="#marketplace">Marketplace</a></li>
+            <li><a href="#categories">Categories</a></li>
+            <li><a href="#artists">Artists</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links-group">
+          <h4>Create</h4>
+          <ul role="list">
+            <li><a href="#custom-orders">Sell Artwork</a></li>
+            <li><a href="#custom-orders">Custom Orders</a></li>
+            <li><a href="#events">Workshops</a></li>
+            <li><a href="#art-wall">Art Wall</a></li>
+            <li><a href="#exhibition">Virtual Exhibition</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-newsletter">
+          <h4>Stay Inspired</h4>
+          <p>Get weekly art drops, event invites, and campus creativity news.</p>
+          <form class="newsletter-form" id="newsletter-form" novalidate aria-label="Newsletter subscription">
+            <div class="newsletter-input-wrap">
+              <input type="email" id="newsletter-email" placeholder="your@email.com" aria-label="Email for newsletter" required />
+              <button type="submit" class="btn btn-primary" aria-label="Subscribe to newsletter">
+                <i class="fas fa-paper-plane" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="newsletter-success" id="newsletter-success" aria-live="polite"></p>
+          </form>
+          <div class="footer-contact">
+            <p><i class="fas fa-envelope" aria-hidden="true"></i> hello@rangmanchstore.in</p>
+            <p><i class="fas fa-phone" aria-hidden="true"></i> +91 98765 43210</p>
+            <p><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Art Block, University Campus</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="art-quote">
+          <em>"Every artist dips his brush in his own soul, and paints his own nature into his pictures."</em>
+          <span>— Henry Ward Beecher</span>
+        </p>
+        <p class="footer-copy">© 2024 Rangmanch Store. Made with 🎨 by student artists.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Quick View Modal -->
+  <div id="quick-view-modal" class="modal" role="dialog" aria-modal="true" aria-label="Quick product view" aria-hidden="true">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close" aria-label="Close modal">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+      <div class="modal-body" id="modal-body">
+        <!-- Dynamic content -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="alert" aria-live="assertive" aria-atomic="true"></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
